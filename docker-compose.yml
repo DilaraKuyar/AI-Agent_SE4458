@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+
+  stay-api:
+    build: ./stay-company-api
+    networks:
+      - ai-network
+    
+  gateway:
+    build: ./gateway
+    ports:
+      - "8080:8080"
+    networks:
+      - ai-network
+    depends_on:
+      - stay-api
+
+  mcp-server:
+    build: ./mcp-server
+    networks:
+      - ai-network
+    depends_on:
+      - gateway
+
+  agent-backend:
+    build: ./agent-backend
+    ports:
+      - "3001:3001"
+    networks:
+      - ai-network
+    depends_on:
+      - mcp-server
+
+networks:
+  ai-network:
+    driver: bridge
