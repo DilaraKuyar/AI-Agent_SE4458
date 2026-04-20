@@ -1,9 +1,5 @@
 # SE4458 - AI Agent & MCP Integration Project
 
-## 🔗 Project Deliverables
-- **Presentation Video:**[https://youtu.be/u2_TATqE0H4] 
-- **Source Code:** [https://github.com/DilaraKuyar/AI-Agent_SE4458.git]
-
 ## 🏗️ System Architecture
 The project is built on a 5-tier microservices architecture, fully containerized using Docker:
 
